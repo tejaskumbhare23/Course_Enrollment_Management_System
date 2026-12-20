@@ -48,7 +48,7 @@ public class CourseService {
 	public List<CourseResponseDto> getAllCourses(int page, int size, String title) {
 		Pageable pagable = PageRequest.of(page, size);
 
-//		Page<Course> coursePage;
+
 		Page<Course> all;
 		if (title != null && !title.equals("")) {
 			all=repo.findByTitleContainingIgnoreCase(title, pagable);

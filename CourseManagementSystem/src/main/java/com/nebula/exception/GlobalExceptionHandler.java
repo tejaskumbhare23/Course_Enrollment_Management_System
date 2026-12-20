@@ -1,7 +1,11 @@
 package com.nebula.exception;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
 import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -26,9 +30,17 @@ public class GlobalExceptionHandler {
 	}
 	
 	@ExceptionHandler(MethodArgumentNotValidException.class)
-	public ResponseEntity<com.nebula.exception.ErrorResponse> handleValidation(MethodArgumentNotValidException e) {
-		com.nebula.exception.ErrorResponse resp=new com.nebula.exception.ErrorResponse();
-		resp.setMsg(e.getBindingResult().getFieldError().getDefaultMessage());
-		return new ResponseEntity<com.nebula.exception.ErrorResponse>(resp,HttpStatus.BAD_REQUEST);
+	public ResponseEntity<Map<String, String>> handleValidation(
+	        MethodArgumentNotValidException e) {
+
+	    Map<String, String> errors = new HashMap<>();
+
+	    for (FieldError er : e.getBindingResult().getFieldErrors()) {
+
+	        errors.put(er.getField(), er.getDefaultMessage());
+
+	    }
+
+	    return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
 	}
 }

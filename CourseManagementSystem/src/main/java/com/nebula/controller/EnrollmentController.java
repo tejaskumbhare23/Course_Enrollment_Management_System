@@ -23,23 +23,20 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class EnrollmentController {
 
-	private final  EnrollmentService service;
-	
+	private final EnrollmentService service;
+
 	@PostMapping("/enrollments")
 	public ResponseEntity<EnrollmentResponseDTO> enrollStudent(@Valid @RequestBody EnrollmentRequestDTO requestDTO) {
 		EnrollmentResponseDTO resp = service.enrollStudent(requestDTO);
-		
-		return new ResponseEntity<>(resp,HttpStatus.CREATED);
+
+		return new ResponseEntity<>(resp, HttpStatus.CREATED);
 	}
-	
-	
+
 	@GetMapping("/students/{studentId}/enrollments")
-	public ResponseEntity<List<CourseResponseDto>> getStudentEnrollments(
-	        @PathVariable Long studentId) {
+	public ResponseEntity<List<CourseResponseDto>> getStudentEnrollments(@PathVariable Long studentId) {
 
-	   
-	            List<CourseResponseDto> studentEnrollment = service.getStudentEnrollment(studentId);
+		List<CourseResponseDto> studentEnrollment = service.getStudentEnrollment(studentId);
 
-	    return new  ResponseEntity<>(studentEnrollment,HttpStatus.OK);
+		return new ResponseEntity<>(studentEnrollment, HttpStatus.OK);
 	}
 }
