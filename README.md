@@ -24,6 +24,7 @@ Bean Validation – Request Validation
 
 Git & GitHub – Version Control
 
+
 ✨ Features
 
 1. Course Management
@@ -52,7 +53,7 @@ Validate student and course existence.
 
 3. Exception Handling
 
-Global exception handling using @ControllerAdvice.
+Global exception handling using @RestControllerAdvice.
 
 Custom exceptions for handling application errors.
 
