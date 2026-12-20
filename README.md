@@ -1,8 +1,8 @@
 🎓 Course Enrollment Management System
 
 A RESTful backend application developed using Java, Spring Boot, Spring Data JPA and MySQL to manage courses and student enrollments.
-The application provides APIs to create and retrieve courses, enroll students in courses, and view student enrollment details.
 
+The application provides APIs to create and retrieve courses, enroll students in courses, and view student enrollment details.
 
 🚀 Technologies Used
 
@@ -24,7 +24,6 @@ Bean Validation – Request Validation
 
 Git & GitHub – Version Control
 
-
 ✨ Features
 
 1. Course Management
@@ -41,7 +40,6 @@ Retrieve course details using course ID.
 
 Validate course details before saving.
 
-
 2. Student Enrollment
 
 Enroll students in available courses.
@@ -52,15 +50,13 @@ Prevent duplicate course enrollments.
 
 Validate student and course existence.
 
-
 3. Exception Handling
 
-Global exception handling using @RestControllerAdvice.
+Global exception handling using @ControllerAdvice.
 
 Custom exceptions for handling application errors.
 
 Meaningful HTTP status codes and error messages.
-
 
 4. Request Validation
 
@@ -69,7 +65,6 @@ Title must not be blank.
 Course price cannot be negative.
 
 Validate incoming request data using Bean Validation.
-
 
 Course Search and Pagination
 
@@ -92,5 +87,7 @@ Swagger provides an interactive interface to explore and test the REST APIs.
 
 
 👨‍💻 Developer
+
 Tejas Kumbhare
+
 Java Backend Developer | Fresher
